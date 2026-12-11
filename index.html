@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry 🧿🤍✨</title>
+  <style>
+    :root {
+      --red: #ff3b3f;
+      --red-dark: #d9262a;
+      --yellow: #ffd43b;
+      --cream: #fffaf0;
+      --ink: #1e1e24;
+      --muted: #5c5f6e;
+      --card: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 212, 59, 0.44) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 59, 63, 0.28) 0%, transparent 45%),
+        linear-gradient(160deg, #fff6db 0%, #ffe6e6 50%, #fff9eb 100%);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .bg-shape {
+      position: fixed;
+      font-size: 24px;
+      opacity: 0.22;
+      pointer-events: none;
+      animation: floatShape 6s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(10deg); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 0 12px 0 var(--ink), 0 24px 45px rgba(0, 0, 0, 0.14);
+      padding: 18px 18px 20px;
+      overflow: hidden;
+    }
+
+    /* 8 Progress Bars (5 slides + 3 extra pages) */
+    .progress-wrap {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .bar {
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 30, 36, 0.18);
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red), var(--yellow));
+      transition: width 0.35s ease;
+    }
+
+    .bar.done .bar-fill,
+    .bar.active .bar-fill {
+      width: 100%;
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .step-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    /* Cute CSS Shinchan-inspired Character */
+    .mascot-stage {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 12px;
+    }
+
+    .shin-face {
+      position: relative;
+      width: 90px;
+      height: 78px;
+      background: #ffd7ba;
+      border: 3px solid var(--ink);
+      border-radius: 46% 54% 48% 52% / 52% 48% 55% 45%;
+      box-shadow: 0 5px 0 rgba(30, 30, 36, 0.14);
+      animation: bobble 2.6s ease-in-out infinite;
+    }
+
+    @keyframes bobble {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(-4px); }
+    }
+
+    .shin-face::after {
+      content: "";
+      position: absolute;
+      left: -9px;
+      bottom: 9px;
+      width: 30px;
+      height: 28px;
+      background: #ffd7ba;
+      border-left: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      border-radius: 50%;
+    }
+
+    .hair {
+      position: absolute;
+      top: -5px;
+      left: 8px;
+      right: 4px;
+      height: 22px;
+      background: var(--ink);
+      border-radius: 50% 50% 20% 20%;
+    }
+
+    .brow {
+      position: absolute;
+      top: 20px;
+      width: 22px;
+      height: 7.5px;
+      background: var(--ink);
+      border-radius: 999px;
+      transition: transform 0.3s ease;
+    }
+
+    .brow.left { left: 15px; transform: rotate(-14deg); }
+    .brow.right { right: 15px; transform: rotate(14deg); }
+
+    .eye {
+      position: absolute;
+      top: 31px;
+      width: 13px;
+      height: 13px;
+      background: var(--ink);
+      border-radius: 50%;
+    }
+
+    .eye::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .eye.left { left: 20px; }
+    .eye.right { right: 20px; }
+
+    .blush {
+      position: absolute;
+      top: 46px;
+      width: 13px;
+      height: 6.5px;
+      background: rgba(255, 59, 63, 0.35);
+      border-radius: 50%;
+    }
+
+    .blush.left { left: 9px; }
+    .blush.right { right: 11px; }
+
+    .mouth {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 17px;
+      height: 9px;
+      border-bottom: 3px solid var(--ink);
+      border-radius: 0 0 50% 50%;
+      transition: all 0.25s ease;
+    }
+
+    .expr-sad .brow.left { transform: rotate(-24deg) translateY(2px); }
+    .expr-sad .brow.right { transform: rotate(24deg) translateY(2px); }
+    .expr-sad .mouth {
+      width: 15px;
+      height: 8px;
+      border-bottom: none;
+      border-top: 3px solid var(--ink);
+      border-radius: 50% 50% 0 0;
+      bottom: 10px;
+    }
+
+    .expr-cute .mouth {
+      width: 21px;
+      height: 13px;
+      background: #ff6b6b;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px 6px 14px 14px;
+    }
+
+    /* Pages / Slides */
+    .slides {
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      text-align: center;
+      animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    h1 {
+      font-size: 21.5px;
+      line-height: 1.28;
+      font-weight: 900;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .highlight {
+      background: var(--yellow);
+      padding: 1px 7px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      display: inline-block;
+    }
+
+    .msg {
+      font-size: 14.3px;
+      line-height: 1.62;
+      color: #2c2f3a;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: 0 4px 0 rgba(30, 30, 36, 0.1);
+      text-align: left;
+    }
+
+    .slide:not(.page-extra) .msg {
+      text-align: center;
+    }
+
+    .mini-tag {
+      margin-top: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+
+    /* Interactive Chips & Inputs for Pages 6-8 */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      margin-top: 11px;
+    }
+
+    .chip {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 12.2px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--ink);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .chip.selected {
+      background: var(--yellow);
+      transform: translateY(1px);
+    }
+
+    .fun-result {
+      margin-top: 11px;
+      background: #fff8dc;
+      border: 2px dashed var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      margin-top: 10px;
+      padding: 11px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #fff;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.6);
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      background: #f9fafb;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      max-height: 135px;
+      overflow-y: auto;
+    }
+
+    /* Buttons */
+    .nav {
+      display: flex;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    button:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .btn-back {
+      flex: 0.85;
+      background: #f3f4f6;
+      color: var(--ink);
+    }
+
+    .btn-back:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .btn-next {
+      flex: 1.55;
+      background: var(--red);
+      color: #fff;
+    }
+
+    .final-actions, .send-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .btn-forgive { background: var(--yellow); color: var(--ink); width: 100%; }
+    .btn-study { background: #fff; color: var(--ink); width: 100%; }
+    .btn-wa { background: #25d366; color: #0f172a; width: 100%; }
+    .btn-copy { background: var(--yellow); color: var(--ink); width: 100%; }
+
+    .reply-box {
+      margin-top: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--red-dark);
+      min-height: 18px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 20;
+      animation: fall 2.6s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-shape" style="top: 8%; left: 10%;">⭐</div>
+  <div class="bg-shape" style="top: 18%; right: 12%; animation-delay: 1s;">🖍️</div>
+  <div class="bg-shape" style="bottom: 14%; left: 14%; animation-delay: 2s;">🍪</div>
+  <div class="bg-shape" style="bottom: 10%; right: 10%; animation-delay: 1.5s;">🤍</div>
+
+  <main class="app">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="bar active"><div class="bar-fill"></div></div>
+      <div class="bar"><div class="bar-fill"></div></div>
+      <div class="bar"><div class="bar-fill"></div></div>
+      <div class="bar"><div class="bar-fill"></div></div>
+      <div class="bar"><div class="bar-fill"></div></div>
+      <div class="bar"><div class="bar-fill"></div></div>
+      <div class="bar"><div class="bar-fill"></div></div>
+      <div class="bar"><div class="bar-fill"></div></div>
+    </div>
+
+    <div class="top-meta">
+      <span class="pill" id="slideBadge">🖍️ Suno na...</span>
+      <span class="step-count" id="stepCount">1 / 8</span>
+    </div>
+
+    <div class="mascot-stage">
+      <div class="shin-face expr-sad" id="mascot">
+        <div class="hair"></div>
+        <div class="brow left"></div>
+        <div class="brow right"></div>
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="blush left"></div>
+        <div class="blush right"></div>
+        <div class="mouth"></div>
+      </div>
+    </div>
+
+    <section class="slides">
+      <!-- Slide 1 -->
+      <div class="slide active" data-badge="🖍️ Ek minute..." data-expr="sad">
+        <h1>if apko mere baato se bura ya
+apko gussa aaya toh<span class="highlight">sorry</span> 🥀</h1>
+        <div class="msg">
+          Pata hai mujhe, maine thoda zyada hi overthinking karke ulti-seedhi baate bol diya. Jab aap study mein busy hoti ho aur baat kam hoti hai, toh mera dimaag bina
+soche kuch bhi bol deta hai.
+        </div>
+        <div class="mini-tag">Aage 7 aur pages hain —usko bhi padh lo ap 👀</div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide" data-badge="🧠 Overthinking Alert" data-expr="sad">
+        <h1>Sach bolu toh<span class="highlight">galti meri</span> thi</h1>
+        <div class="msg">
+          Jo maine "chhod do " ya "baat karne ka mann nahi" jaisa kuch bola, wo bilkul dil se nahi tha. Bas jab aapse baat nahi hoti toh overthinking haavi ho jaati hai — aur khud ki feelings me khud hurt kr leta hun .
+        </div>
+        <div class="mini-tag">Aapko hurt karne ka bilkul mann nahi tha 🤍</div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide" data-badge="📚 Study First" data-expr="normal">
+        <h1>Aap pehle apni <span class="highlight">study karo</span> ✨</h1>
+        <div class="msg">
+          Mujhe samajh aa gaya hai ki abhi aapka focus padhai par hona zaroori hai. Aap bilkul tension mat lo, me ab koi pressure nahi banaunga — aap araam se apni padhai poori karo  😊.
+        </div>
+        <div class="mini-tag">Jab free ho tabhi baat karna, no jaldi 😊</div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="slide" data-badge="🍪 Chocobi Promise" data-expr="cute">
+        <h1>Ek pakka <span class="highlight">promise</span> 🤞</h1>
+        <div class="msg">
+          Aage se jab bhi aap busy hogi, main
+overthink karke ajeeb baatein nahi
+bolunga.
+        </div>
+        <div class="mini-tag">pakka wala promise 🖍️✨</div>
+      </div>
+
+      <!-- Slide 5 -->
+      <div class="slide" data-badge="🤍 Dil Se Sorry" data-expr="cute">
+        <h1>Ab toh <span class="highlight">sorry</span> agr apko mere un koi bhi baato se bura laga toh 🙏</h1>
+        <div class="msg">
+          Sach mein bahut bura lag raha hai us baat ke liye. Ek chhoti si smile ke saath maaf kar do — aur phir seedha apni study par lag
+jaao!
+        </div>
+
+        <div class="final-actions">
+          <button class="btn-forgive" id="forgiveBtn" type="button">
+            Theek hai, maaf kiya 🥰🤍
+          </button>
+          <button class="btn-study" id="studyBtn" type="button">
+            Haan haan, ab padhne ja rahi hoon 📚✨
+          </button>
+        </div>
+        <div class="reply-box" id="replyBox"></div>
+      </div>
+
+      <!-- Extra Page 6: Interesting Mood & Shinchan Card -->
+      <div class="slide page-extra" data-badge="🎲 Page 6 • Mood Check" data-expr="cute">
+        <h1>Aaj ka <span class="highlight">Mood</span> kya hai? 🍪</h1>
+        <div class="msg">
+          Apna mood chuno  abhi apka mood kesaa hai ☺️:
+          <div class="chips" id="moodChips">
+            <button type="button" class="chip" data-mood="Study Mode 📚" data-tip="Shinchan bolta hai: 45 min padho, 5 min break lo — aur overthinker ko shant rehne do!">📚 Study Mode</button>
+            <button type="button" class="chip" data-mood="Thoda Gussa 😤" data-tip="Gussa bilkul valid hai! Next page par likh kar batao kya sudharna chahiye.">😤 Thoda Gussa</button>
+            <button type="button" class="chip" data-mood="Chill / Normal 😊" data-tip="Mast! Ek Chocobi credit aapke naam likh diya hai.">😊 Chill / Normal</button>
+            <button type="button" class="chip" data-mood="Neend Aa Rahi 😴" data-tip="So jaao ya paani piyo — padhai fresh mind se best hoti hai!">😴 Neend Aa Rahi</button>
+          </div>
+        </div>
+        <div class="fun-result" id="moodResult">Upar kisi ek mood par tap karo ✨</div>
+      </div>
+
+      <!-- Extra Page 7: Advice & Message For You -->
+      <div class="slide page-extra" data-badge="✍️ Page 7 • Advice Box" data-expr="normal">
+        <h1>Mere liye koi <span class="highlight">advice</span>? 💡</h1>
+        <div class="msg">
+          Aapko kya lagta hai — jab me overthink karta hun toh mujhe kya karna chahiye? ap apna msg chhor do (ya neeche se ek line tap karo):
+          <div class="chips" id="adviceChips">
+            <button type="button" class="chip" data-text="Overthink mat kiya karo, jab free houngi tab baat kar lungi.">💡 Overthink mat karo</button>
+            <button type="button" class="chip" data-text="Maaf kiya, par aage se aisi baatein mat bolna.">🤍 Maaf kiya, par...</button>
+            <button type="button" class="chip" data-text="Abhi padhai mein busy hoon, baad mein araam se baat karte hain.">📚 Busy hun, baad mein</button>
+          </div>
+          <textarea id="adviceInput" placeholder="Yahan apni advice ya message likho..."></textarea>
+        </div>
+      </div>
+
+      <!-- Extra Page 8: Send Message Directly To You -->
+      <div class="slide page-extra" data-badge="🚀 Page 8 • Send To Me" data-expr="cute">
+        <h1>Ye message mere paas <span class="highlight">bhejo</span> 📩</h1>
+        <div class="msg">
+          Aapne jo mood aur advice/message likha hai, wo neeche ready hai. Seedha mere WhatsApp par bhej do ya copy kar lo:
+          <div class="preview-box" id="messagePreview"></div>
+        </div>
+
+        <div class="send-actions">
+          <button class="btn-wa" id="sendWaBtn" type="button">
+            WhatsApp Par Bhejo 💬
+          </button>
+          <button class="btn-copy" id="copyMsgBtn" type="button">
+            Message Copy Karo 📋
+          </button>
+        </div>
+        <div class="reply-box" id="sendStatus"></div>
+      </div>
+    </section>
+
+    <div class="nav">
+      <button class="btn-back" id="prevBtn" type="button" disabled>← Peeche</button>
+      <button class="btn-next" id="nextBtn" type="button">Aage dekho →</button>
+    </div>
+  </main>
+
+  <script>
+    // 👇 YAHAN APNA WHATSAPP NUMBER DAALO (country code ke saath, bina '+' ya space ke)
+    // Jaise: "919876543210" — agar blank chhod doge toh WhatsApp share sheet khulegi.
+    const YOUR_WHATSAPP_NUMBER = "9942578238";
+
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const bars = Array.from(document.querySelectorAll(".bar"));
+    const badge = document.getElementById("slideBadge");
+    const stepCount = document.getElementById("stepCount");
+    const mascot = document.getElementById("mascot");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const forgiveBtn = document.getElementById("forgiveBtn");
+    const studyBtn = document.getElementById("studyBtn");
+    const replyBox = document.getElementById("replyBox");
+
+    const moodChips = Array.from(document.querySelectorAll("#moodChips .chip"));
+    const moodResult = document.getElementById("moodResult");
+
+    const adviceChips = Array.from(document.querySelectorAll("#adviceChips .chip"));
+    const adviceInput = document.getElementById("adviceInput");
+    const messagePreview = document.getElementById("messagePreview");
+    const sendWaBtn = document.getElementById("sendWaBtn");
+    const copyMsgBtn = document.getElementById("copyMsgBtn");
+    const sendStatus = document.getElementById("sendStatus");
+
+    let current = 0;
+    let selectedMood = "Not selected yet";
+    let forgivenessChoice = "Not clicked yet";
+
+    function buildFinalMessage() {
+      const customText = adviceInput.value.trim() || "Koi extra message nahi likha.";
+      return (
+        ` Sorry Page Reply 🤍\n` +
+        `• Status: ${forgivenessChoice}\n` +
+        `• Mood: ${selectedMood}\n` +
+        `• Advice / Message: ${customText}`
+      );
+    }
+
+    function updatePreview() {
+      messagePreview.textContent = buildFinalMessage();
+    }
+
+    function renderSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle("active", i === index));
+      bars.forEach((b, i) => {
+        b.classList.toggle("done", i < index);
+        b.classList.toggle("active", i === index);
+      });
+
+      const activeSlide = slides[index];
+      badge.textContent = activeSlide.dataset.badge;
+      stepCount.textContent = `${index + 1} / ${slides.length}`;
+
+      mascot.classList.remove("expr-sad", "expr-cute", "expr-normal");
+      mascot.classList.add(`expr-${activeSlide.dataset.expr}`);
+
+      prevBtn.disabled = index === 0;
+
+      if (index === slides.length - 1) {
+        nextBtn.style.display = "none";
+        updatePreview();
+      } else {
+        nextBtn.style.display = "block";
+        if (index === 4) {
+          nextBtn.textContent = "Next Page →";
+        } else if (index === slides.length - 2) {
+          nextBtn.textContent = "Last Page →";
+        } else {
+          nextBtn.textContent = "Aage dekho →";
+        }
+      }
+    }
+
+    function launchCelebration() {
+      const icons = ["🤍", "✨", "🍪", "⭐", "🎉"];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti";
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = 1.8 + Math.random() * 1.4 + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        renderSlide(current);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < slides.length - 1) {
+        current++;
+        renderSlide(current);
+      }
+    });
+
+    forgiveBtn.addEventListener("click", () => {
+      forgivenessChoice = "Theek hai, maaf kiya 😄🤍";
+      replyBox.textContent = "Yayy! Thank you so much 🤍 Ab 'Next Page' dabakar aage dekho!";
+      updatePreview();
+      launchCelebration();
+    });
+
+    studyBtn.addEventListener("click", () => {
+      forgivenessChoice = "Padhne ja rahi hoon 📚✨";
+      replyBox.textContent = "All the best aapki padhai ke liye ✨ 'Next Page' mein ek chhoti si advice de dena!";
+      updatePreview();
+      launchCelebration();
+    });
+
+    moodChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        moodChips.forEach((c) => c.classList.remove("selected"));
+        chip.classList.add("selected");
+        selectedMood = chip.dataset.mood;
+        moodResult.textContent = chip.dataset.tip;
+        updatePreview();
+      });
+    });
+
+    adviceChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        adviceChips.forEach((c) => c.classList.remove("selected"));
+        chip.classList.add("selected");
+        adviceInput.value = chip.dataset.text;
+        updatePreview();
+      });
+    });
+
+    adviceInput.addEventListener("input", updatePreview);
+
+    sendWaBtn.addEventListener("click", async () => {
+  const rawMessage = buildFinalMessage();
+  const encodedText = encodeURIComponent(rawMessage);
+  const cleanNum = YOUR_WHATSAPP_NUMBER.replace(/\D/g, "");
+
+  const waUrl = cleanNum
+    ? `https://api.whatsapp.com/send?phone=${cleanNum}&text=${encodedText}`
+    : `https://api.whatsapp.com/send?text=${encodedText}`;
+
+  // Fallback ke liye message clipboard mein bhi copy kar lo
+  try {
+    await navigator.clipboard.writeText(rawMessage);
+  } catch (_) {}
+
+  sendStatus.textContent =
+    "Agar WhatsApp direct na khule toh message copy ho chuka hai — chat mein paste karke bhej dena!";
+  launchCelebration();
+
+  // Direct open try karo (window.open ke bajay location ya link click zyada reliable hota hai)
+  window.location.href = waUrl;
+});
+
+
+    copyMsgBtn.addEventListener("click", async () => {
+      const msg = buildFinalMessage();
+      try {
+        await navigator.clipboard.writeText(msg);
+        sendStatus.textContent = "Message copy ho gaya! Ab seedha chat mein paste karke bhej sakte ho.";
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = msg;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+        sendStatus.textContent = "Message copy ho gaya! Ab paste karke bhej sakte ho.";
+      }
+    });
+
+    renderSlide(0);
+    updatePreview();
+  </script>
+</body>
+</html>
